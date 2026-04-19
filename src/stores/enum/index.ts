@@ -7,6 +7,7 @@ export enum SetupStoreId {
   Portal = "portal",
   Robot = "robot",
   Sidebar = "sidebar",
+  Statistics = "statistics",
   Theme = "theme",
   Tools = "tools",
   Topic = "topic",
