@@ -154,7 +154,7 @@ export const useStatisticsStore = defineStore(SetupStoreId.Statistics, {
 
     async loadMessages(): Promise<DB_Message[]> {
       try {
-        return await MessageModel.query()
+        return await MessageModel.queryAll()
       } catch (error) {
         console.error("Failed to load messages:", error)
         return []
