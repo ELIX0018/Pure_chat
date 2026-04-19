@@ -1,5 +1,5 @@
 import { markRaw } from "vue"
-import { Compass, LayoutGrid, MessageSquareMore, User } from "lucide-vue-next"
+import { BarChart3, Compass, LayoutGrid, MessageSquareMore, User } from "lucide-vue-next"
 
 import { defineStore } from "pinia"
 
@@ -39,6 +39,12 @@ const defaultOutsideList: SidebarItem[] = [
     icon: markRaw(Compass),
     title: "发现",
     path: "/discover",
+  },
+  {
+    id: "statistics",
+    icon: markRaw(BarChart3),
+    title: "统计",
+    path: "/statistics",
   },
   {
     id: "apps",
