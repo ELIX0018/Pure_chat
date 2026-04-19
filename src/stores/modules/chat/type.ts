@@ -1,0 +1,28 @@
+import type { DraftData } from "@pure/types"
+import type { DB_Message, DB_Session } from "@pure/database/schemas"
+
+export interface ChatState {
+  sessionId: string
+  historyMessageList: Map<string, DB_Message[]>
+  currentMessageList: DB_Message[]
+  currentConversation: DB_Session | null
+  conversationList: DB_Session[]
+  searchConversationList: DB_Session[] | null
+  totalUnreadMsg: number
+  scrollTopID: string
+  isMultiSelectMode: boolean
+  noMore: boolean
+  isChatBoxVisible: boolean
+  isMentionModalVisible: boolean
+  isFullscreenInputActive: boolean
+  isChatSessionListCollapsed: boolean
+  replyMsgData: DB_Message | null
+  msgEdit: DB_Message | null
+  recently: Set<string>
+  chatDraftMap: Map<string, DraftData>
+  forwardData: Map<string, DB_Message>
+  revokeMsgMap: Map<string, any>
+  sendingMap: Map<string, boolean>
+  selectedMessageMap: Map<string, any>
+  selectedMessageIds: Set<string>
+}

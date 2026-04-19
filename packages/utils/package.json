@@ -1,0 +1,30 @@
+{
+  "name": "@pure/utils",
+  "version": "1.0.0",
+  "private": true,
+  "exports": {
+    ".": "./src/index.ts",
+    "./*": "./src/*.ts",
+    "./fetch": "./src/fetch/index.ts",
+    "./storage": "./src/storage.ts",
+    "./hooks": "./src/hooks/index.ts"
+    
+  },
+  "scripts": {
+    "test": "vitest",
+    "test:ui": "vitest --ui",
+    "test:coverage": "vitest --coverage --silent='passed-only'"
+  },
+  "dependencies": {
+    "@pure/const": "workspace:*",
+    "@pure/types": "workspace:*",
+    "dompurify": "^3.2.7",
+    "remark": "^15.0.1",
+    "remark-gfm": "^4.0.1",
+    "remark-html": "^16.0.1"
+  },
+  "devDependencies": {
+    "happy-dom": "^20.0.11",
+    "vitest-canvas-mock": "^0.3.3"
+  }
+}

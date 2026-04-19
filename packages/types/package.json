@@ -1,0 +1,14 @@
+{
+  "name": "@pure/types",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Type definitions for PureChat",
+  "main": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "model-bank": "workspace:*",
+    "zod": "^3.25.76"
+  }
+}
