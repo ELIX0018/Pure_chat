@@ -33,6 +33,14 @@ export default [
         },
       },
       {
+        path: "/statistics",
+        name: "statistics",
+        component: () => import("@/views/statistics/index.vue"),
+        meta: {
+          title: "statistics",
+        },
+      },
+      {
         path: "/settings",
         name: "settings",
         component: () => import("@/views/settings/index.vue"),
