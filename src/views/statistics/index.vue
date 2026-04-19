@@ -53,7 +53,7 @@
               <span class="chart-subtitle">各模型聊天次数统计</span>
             </div>
             <div class="chart-container">
-              <VChart v-if="modelChartOption" :option="modelChartOption" : autoresize="true" />
+              <VChart v-if="modelChartOption" :option="modelChartOption" autoresize />
               <div v-else class="chart-empty">
                 <ElIcon :size="48"><BarChart3 /></ElIcon>
                 <p>暂无数据</p>
@@ -67,7 +67,7 @@
               <span class="chart-subtitle">每日对话数量统计</span>
             </div>
             <div class="chart-container">
-              <VChart v-if="weeklyChartOption" :option="weeklyChartOption" : autoresize="true" />
+              <VChart v-if="weeklyChartOption" :option="weeklyChartOption" autoresize />
               <div v-else class="chart-empty">
                 <ElIcon :size="48"><LineChart /></ElIcon>
                 <p>暂无数据</p>
@@ -81,7 +81,7 @@
               <span class="chart-subtitle">按标签分类的聊天次数</span>
             </div>
             <div class="chart-container">
-              <VChart v-if="agentChartOption" :option="agentChartOption" : autoresize="true" />
+              <VChart v-if="agentChartOption" :option="agentChartOption" autoresize />
               <div v-else class="chart-empty">
                 <ElIcon :size="48"><Bot /></ElIcon>
                 <p>暂无数据</p>
@@ -95,7 +95,7 @@
               <span class="chart-subtitle">近一周Token消耗统计</span>
             </div>
             <div class="chart-container">
-              <VChart v-if="tokenChartOption" :option="tokenChartOption" : autoresize="true" />
+              <VChart v-if="tokenChartOption" :option="tokenChartOption" autoresize />
               <div v-else class="chart-empty">
                 <ElIcon :size="48"><Zap /></ElIcon>
                 <p>暂无数据</p>
