@@ -120,7 +120,7 @@ import { useThemeStore } from "@/stores"
 const statisticsStore = useStatisticsStore()
 const themeStore = useThemeStore()
 
-const { modelUsageStats, weeklyStats, agentUsageStats, tokenStats, loadStatistics, isLoading } =
+const { modelUsageStats, weeklyStats, agentUsageStats, tokenStats, isLoading } =
   storeToRefs(statisticsStore)
 
 const modelChartOption = ref<echarts.EChartsOption | null>(null)
@@ -445,7 +445,7 @@ watch(
 )
 
 onMounted(() => {
-  loadStatistics.value()
+  statisticsStore.loadStatistics()
 })
 
 defineOptions({

@@ -1,12 +1,13 @@
 import { defineStore } from "pinia"
 
 import { SetupStoreId } from "@/stores/enum"
-import { useChatStore } from "@/stores/modules/chat"
-import { useRobotStore } from "@/stores/modules/robot"
 import { MessageModel, SessionModel } from "@pure/database/models"
 import { marketJson } from "@/config/market"
+import { isRobot, getModelType } from "@pure/utils"
+import { ModelID, ModelProvider } from "model-bank"
 
 import type { DB_Message, DB_Session } from "@pure/database/schemas"
+import type { Provider } from "model-bank"
 
 interface ModelUsageItem {
   model: string
@@ -59,6 +60,30 @@ interface StatisticsState {
   tokenStats: TokenStats
 }
 
+const MODEL_ID_TO_NAME: Record<string, string> = {
+  [ModelID.OpenAI]: "OpenAI",
+  [ModelID.ZhiPu]: "智谱 (ZhiPu)",
+  [ModelID.ZeroOne]: "零一万物 (ZeroOne)",
+  [ModelID.Qwen]: "通义千问 (Qwen)",
+  [ModelID.Ollama]: "Ollama",
+  [ModelID.GitHub]: "GitHub",
+  [ModelID.DeepSeek]: "深度求索 (DeepSeek)",
+  [ModelID.Mistral]: "Mistral",
+  [ModelID.Minimax]: "MiniMax",
+}
+
+const PROVIDER_TO_NAME: Record<Provider, string> = {
+  [ModelProvider.OpenAI]: "OpenAI",
+  [ModelProvider.ZhiPu]: "智谱 (ZhiPu)",
+  [ModelProvider.ZeroOne]: "零一万物 (ZeroOne)",
+  [ModelProvider.Qwen]: "通义千问 (Qwen)",
+  [ModelProvider.Ollama]: "Ollama",
+  [ModelProvider.GitHub]: "GitHub",
+  [ModelProvider.DeepSeek]: "深度求索 (DeepSeek)",
+  [ModelProvider.Mistral]: "Mistral",
+  [ModelProvider.Minimax]: "MiniMax",
+}
+
 const defaultModelUsageStats: ModelUsageStats = {
   totalModels: 0,
   totalChats: 0,
@@ -79,6 +104,12 @@ const defaultAgentUsageStats: AgentUsageStats = {
 const defaultTokenStats: TokenStats = {
   totalTokens: 0,
   dailyData: [],
+}
+
+const PREFIX_REGEX = /GROUP|C2C/g
+
+function extractUserId(id: string): string {
+  return id.replace(PREFIX_REGEX, "")
 }
 
 export const useStatisticsStore = defineStore(SetupStoreId.Statistics, {
@@ -152,15 +183,30 @@ export const useStatisticsStore = defineStore(SetupStoreId.Statistics, {
       }
     },
 
-    extractModelFromMessage(_msg: DB_Message): string | null {
-      const robotStore = useRobotStore()
-      const chatStore = useChatStore()
+    extractModelFromMessage(msg: DB_Message): string | null {
+      const conversationID = msg.conversationID
+      if (!conversationID) return null
 
-      if (chatStore.isAssistant) {
-        return robotStore.model?.id || robotStore.modelConfig?.model || null
+      const toAccount = extractUserId(conversationID)
+
+      if (!isRobot(toAccount)) {
+        return null
       }
 
-      return null
+      if (MODEL_ID_TO_NAME[toAccount]) {
+        return MODEL_ID_TO_NAME[toAccount]
+      }
+
+      try {
+        const provider = getModelType(toAccount)
+        if (provider && PROVIDER_TO_NAME[provider as Provider]) {
+          return PROVIDER_TO_NAME[provider as Provider]
+        }
+      } catch {
+        // Ignore error
+      }
+
+      return toAccount
     },
 
     calculateWeeklyStats(messages: DB_Message[]) {
@@ -248,7 +294,8 @@ export const useStatisticsStore = defineStore(SetupStoreId.Statistics, {
       const conversationID = msg.conversationID
       if (!conversationID) return null
 
-      const toAccount = conversationID.replace("C2C", "")
+      const toAccount = extractUserId(conversationID)
+
       const agentInfo = agentMap.get(toAccount)
 
       if (agentInfo) {
@@ -256,6 +303,9 @@ export const useStatisticsStore = defineStore(SetupStoreId.Statistics, {
       }
 
       if (toAccount && toAccount.length > 0) {
+        if (isRobot(toAccount)) {
+          return null
+        }
         return {
           title: toAccount,
           tags: ["自定义助手"],
@@ -283,11 +333,13 @@ export const useStatisticsStore = defineStore(SetupStoreId.Statistics, {
         const tokens = this.estimateTokensFromMessage(msg)
         totalTokens += tokens
 
-        const msgDate = new Date(msg.time * 1000)
-        const dateKey = this.formatDate(msgDate)
+        if (msg.time) {
+          const msgDate = new Date(msg.time * 1000)
+          const dateKey = this.formatDate(msgDate)
 
-        if (dailyMap.has(dateKey)) {
-          dailyMap.set(dateKey, (dailyMap.get(dateKey) || 0) + tokens)
+          if (dailyMap.has(dateKey)) {
+            dailyMap.set(dateKey, (dailyMap.get(dateKey) || 0) + tokens)
+          }
         }
       })
 
