@@ -16,7 +16,7 @@
     "@pure/types": "workspace:*"
   },
   "devDependencies": {
-    "happy-dom": "^20.0.11",
+    "happy-dom": "^20.9.0",
     "vitest-canvas-mock": "^0.3.3"
   }
 }
