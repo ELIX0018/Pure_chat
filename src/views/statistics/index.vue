@@ -110,6 +110,7 @@
 
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from "vue"
+import { storeToRefs } from "pinia"
 import { BarChart3, Bot, LineChart, MessageSquareMore, Zap } from "lucide-vue-next"
 import * as echarts from "echarts"
 import VChart from "vue-echarts"
